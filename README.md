@@ -188,6 +188,17 @@ The aerial clips come from the example videos in [facebookresearch/vggt](https:/
 from the video on the SceneAnything project page. Neither is included as source video; the images and reel show excerpts for
 comparison. Their rights stay with their owners and the Apache licence does not cover them.
 
+## Contributors
+
+- [rohanarun](https://github.com/rohanarun): project owner and direction
+- Claude (Anthropic): code, scene generators and documentation
+
+The method is by the SceneAnything authors, credited under [Licence and citation](#licence-and-citation). They did not contribute to
+this repository.
+
+Contributions are welcome: open an issue or a pull request, and run `pytest` first. The most useful next step is running the
+unattended pipeline on real footage.
+
 ## Licence and citation
 
 Code: Apache-2.0. SAM 3 weights have their own licence, and `bpy` is GPL, so check both before redistributing a bundle.
