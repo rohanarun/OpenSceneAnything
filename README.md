@@ -13,7 +13,10 @@ the authors. They have said they will release their own harness; when they do, p
 
 ![Church: original video, reconstruction from the same cameras, one color per object](docs/church_side_by_side.jpg)
 
-<!-- great wall -->
+**Great Wall of China, from a drone video**
+
+![Great Wall: original video, reconstruction from the same cameras, one color per object](docs/great_wall_side_by_side.jpg)
+
 **Pyramid of Menkaure, from a drone video**
 
 ![Pyramid: original video, reconstruction from the same cameras, one color per object](docs/pyramid_side_by_side.jpg)
