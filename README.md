@@ -13,7 +13,11 @@ the authors. They have said they will release their own harness; when they do, p
 
 ![Church: original video, reconstruction from the same cameras, one color per object](docs/church_side_by_side.jpg)
 
-<!-- more scenes -->
+<!-- great wall -->
+**Pyramid of Menkaure, from a drone video**
+
+![Pyramid: original video, reconstruction from the same cameras, one color per object](docs/pyramid_side_by_side.jpg)
+
 Three real clips, each rebuilt as geometry with no image textures and
 no footage on any surface:
 
