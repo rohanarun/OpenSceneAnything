@@ -1,0 +1,1 @@
+{"sun": {"azimuth_deg": 10, "elevation_deg": 13, "strength": 15, "color": [1, 0.56, 0.24], "angle_deg": 1}, "sky": {"strength": 1.1, "zenith": [0.42, 0.45, 0.62], "horizon": [0.6, 0.55, 0.58]}, "haze": {"length": 700, "air": [0.1, 0.12, 0.21], "glow": [2.9, 1.7, 0.85], "power": 6}, "gamma": 1.15, "ev": 0.55, "wb": [0.95, 1.1]}

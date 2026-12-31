@@ -1,0 +1,68 @@
+[
+ {
+  "id": "cart_1",
+  "label": "cart",
+  "family": "cart",
+  "moving": true
+ },
+ {
+  "id": "fountain_1",
+  "label": "fountain",
+  "family": "fountain",
+  "moving": false
+ },
+ {
+  "id": "ground_1",
+  "label": "ground",
+  "family": "ground",
+  "moving": false
+ },
+ {
+  "id": "house_1",
+  "label": "house",
+  "family": "house",
+  "moving": false
+ },
+ {
+  "id": "house_2",
+  "label": "house",
+  "family": "house",
+  "moving": false
+ },
+ {
+  "id": "house_3",
+  "label": "house",
+  "family": "house",
+  "moving": false
+ },
+ {
+  "id": "lamp_1",
+  "label": "lamp",
+  "family": "lamp",
+  "moving": false
+ },
+ {
+  "id": "lamp_2",
+  "label": "lamp",
+  "family": "lamp",
+  "moving": false
+ },
+ {
+  "id": "tree_1",
+  "label": "tree",
+  "family": "tree",
+  "moving": false
+ },
+ {
+  "id": "tree_2",
+  "label": "tree",
+  "family": "tree",
+  "moving": false
+ },
+ {
+  "id": "tree_3",
+  "label": "tree",
+  "family": "tree",
+  "moving": false
+ }
+]
