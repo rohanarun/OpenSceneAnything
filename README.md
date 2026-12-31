@@ -9,6 +9,11 @@ the authors. They have said they will release their own harness; when they do, p
 
 ## Real footage
 
+[![Highlight reel: the original video wipes to the reconstruction, then to one color per object](docs/preview.gif)](docs/highlight_reel.mp4)
+
+**[Watch the full highlight reel](docs/highlight_reel.mp4)** (59 s, 1080p): reconstruction from the same cameras, separate objects, a viewpoint that was
+never filmed, benches removed, and the sun moved. Renders are keyframes; frames between them are reprojected or interpolated.
+
 **Church interior, from a phone video**
 
 ![Church: original video, reconstruction from the same cameras, one color per object](docs/church_side_by_side.jpg)
@@ -21,8 +26,7 @@ the authors. They have said they will release their own harness; when they do, p
 
 ![Pyramid: original video, reconstruction from the same cameras, one color per object](docs/pyramid_side_by_side.jpg)
 
-Three real clips, each rebuilt as geometry with no image textures and
-no footage on any surface:
+Three real clips, each rebuilt as geometry with no image textures and no footage on any surface:
 
 | Scene | Footage | Cameras | Independent check |
 |---|---|---|---|
