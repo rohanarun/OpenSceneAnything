@@ -14,6 +14,7 @@ dependencies = ["numpy", "scipy", "scikit-learn", "opencv-python-headless", "pyc
 [project.optional-dependencies]
 bpy = ["bpy"]
 sam3 = ["torch", "transformers>=5.0", "accelerate", "torchvision"]
+projection = ["open3d", "scikit-image"]
 dev = ["pytest"]
 
 [project.scripts]

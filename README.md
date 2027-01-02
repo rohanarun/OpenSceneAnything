@@ -11,8 +11,49 @@ the authors. They have said they will release their own harness; when they do, p
 
 [![Highlight reel: the original video wipes to the reconstruction, then to one color per object](docs/preview.gif)](docs/highlight_reel.mp4)
 
-**[Watch the full highlight reel](docs/highlight_reel.mp4)** (59 s, 1080p): reconstruction from the same cameras, separate objects, a viewpoint that was
-never filmed, benches removed, and the sun moved. Renders are keyframes; frames between them are reprojected or interpolated.
+**[Watch the full highlight reel](docs/highlight_reel.mp4)** (78 s, 1080p): before and after side by side, separate objects, a forklift
+and a church's benches removed, and viewpoints that are not in the original clips.
+
+There are two kinds of scene here, and they are not the same achievement:
+
+| | Surfaces | Strength | Weakness |
+|---|---|---|---|
+| **Video-textured**: factory, Mont-Saint-Michel | measured mesh with the source video projected on to it | close to the footage from the filmed side | lighting is baked in; nothing real where the camera did not look |
+| **Procedural**: church, Great Wall, pyramid | written generators, no footage on any surface | can be relit, edited and seen from anywhere | visibly a recreation |
+
+### Video-textured scenes
+
+**Factory, from an FPV drone video.** The forklift and its driver are removed from the model.
+
+![Factory: original video, Blender scene with the forklift removed, one color per object](docs/factory_side_by_side.jpg)
+
+**Mont-Saint-Michel, from a drone video**
+
+![Mont-Saint-Michel: original video, Blender scene from the same cameras, one color per object](docs/mont_saint_michel_side_by_side.jpg)
+
+| Scene | Footage | Cameras | Match on frames not used as texture | Objects |
+|---|---|---|---|---|
+| Factory | 3 s FPV flight | 87 of 87 frames, 0.60 px | PSNR 23-25 dB on 3 frames, measured before the forklift was removed | about 60 |
+| Mont-Saint-Michel | 9 s drone orbit | 56 of 56 sampled frames, 0.37 px | PSNR 28-30 dB on 4 frames | about 120 |
+
+**These two needed hand work.** Claude drew the object outlines on a few frames and named them, fitted planes to five flat panels in the
+factory, cut out the forklift cab, added the abbey's spire from its silhouette, and filled the places the forklift hid. Known faults: the
+factory doorway and the floor where the forklift stood were never filmed and look plain; some stacked boards have rough edges; people on
+the sand are frozen and a few are smeared.
+
+Try the method on your own clip. This part needs no hand work, and no API key:
+
+```bash
+pip install -e ".[bpy,projection]"
+python -m osa.projection run_folder out           # needs cameras.json, points.npz and frames/ from a solved run
+python -m osa.blender.projected out/scene.npz out/textures views.json renders --blend scene.blend
+```
+
+Run like that on the Mont-Saint-Michel clip it took about 30 seconds on two CPU cores and recovered the island, but as one object, with
+gaps, and with no sky or distance. Its built-in depth needs a camera that travels sideways. The scripts behind the two scenes above are in
+[`examples/video_texture`](examples/video_texture).
+
+### Procedural scenes
 
 **Church interior, from a phone video**
 
@@ -26,7 +67,7 @@ never filmed, benches removed, and the sun moved. Renders are keyframes; frames 
 
 ![Pyramid: original video, reconstruction from the same cameras, one color per object](docs/pyramid_side_by_side.jpg)
 
-Three real clips, each rebuilt as geometry with no image textures and no footage on any surface:
+These three are rebuilt as geometry with no image textures and no footage on any surface:
 
 | Scene | Footage | Cameras | Independent check |
 |---|---|---|---|
@@ -34,7 +75,7 @@ Three real clips, each rebuilt as geometry with no image textures and no footage
 | Pyramid of Menkaure | 29 s drone orbit | 72 of 72, 0.38 px | scaled to its real base, height is 63 m; really about 62-65 m |
 | Great Wall tower | 12 s drone | 60 of 60, 0.41 px | none available |
 
-**How these were made, plainly.** Cameras, points, terrain and rendering are this repository's code. The scenes
+**How the procedural scenes were made, plainly.** Cameras, points, terrain and rendering are this repository's code. The scenes
 (`examples/real/*.py`) were written by Claude in an interactive session: it looked at frames, triangulated landmarks,
 wrote each generator, compared renders with the footage and revised. That is the owner/author loop done by hand. The unattended
 pipeline (`osa my_video.mp4`) has **not** been run on these clips, there was no blind judging, no segmentation model was used,
@@ -184,9 +225,15 @@ pytest -m slow    # full replay, about 10 minutes on CPU
 
 ## Footage
 
-The aerial clips come from the example videos in [facebookresearch/vggt](https://github.com/facebookresearch/vggt), and the church clip
-from the video on the SceneAnything project page. Neither is included as source video; the images and reel show excerpts for
-comparison. Their rights stay with their owners and the Apache licence does not cover them.
+- Mont-Saint-Michel: "Mont Saint Michel in 4k Drone With Relaxing Music" by Relaxation Corner, YouTube.
+- Factory: "Inside a Factory with an FPV Drone - One Shot Fly Through", YouTube.
+- Church: the video on the [SceneAnything project page](https://research.nvidia.com/labs/rtr/project/sceneanything/) (NVIDIA). In the reel, the label burned into that clip was retouched
+  out of one corner and replaced with our own.
+- Great Wall and pyramid: the example videos in [facebookresearch/vggt](https://github.com/facebookresearch/vggt).
+
+No source video or texture frame is included, but the images and the reel show excerpts for comparison, and the two video-textured
+scenes are made of their footage. Their rights stay with their owners and the Apache licence does not cover them. If you own one of these
+clips and want it taken down, open an issue.
 
 ## Contributors
 
