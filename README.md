@@ -88,29 +88,6 @@ because its surroundings were not convincing.
 
 Rebuild one: `python examples/real/render.py church out_folder`.
 
-## Synthetic test with ground truth
-
-![Video frames (left) and the reconstruction from the same cameras (right)](docs/comparison.jpg)
-
-*Left: input frames. Right: reconstruction. This is a rendered test clip.*
-
-![New viewpoint, relit, then edited](docs/edits.jpg)
-
-*The exported `.blend` from an unseen viewpoint; relit; with the fountain deleted and the cart moved.*
-
-## Realism
-
-![Courtyard made with the realism kit](docs/courtyard.jpg)
-![Close-up of the same scene](docs/courtyard_detail.jpg)
-
-*This is **not** a reconstruction from video.* It is a scene written by Claude as a generator, to show what the toolkit can render:
-individual leaves, setts and roof tiles, walls with real openings, weathered procedural materials, a physical sky. No image
-textures. Authoring agents get the same building blocks (`osa/blender/kit.py`). Render it with
-`python examples/showcase.py showcase 1280 64` (`examples/courtyard.py` is the generator).
-
-A reconstruction can only be as photographic as its footage, and as good as the model that writes it. The village clip
-below is low-poly because its source is.
-
 ## Try it without an API key
 
 ```bash
@@ -118,7 +95,7 @@ pip install -e ".[bpy]"        # bpy wheels need one exact Python version (3.13 
 python examples/replay.py run-village
 ```
 
-This runs the bundled clip with recorded agent replies. Everything else runs for real. It takes about 9 minutes on two CPU cores.
+This runs a bundled synthetic clip of a village with recorded agent replies. Everything else runs for real. It takes about 9 minutes on two CPU cores.
 
 ## Run it on your own video
 
@@ -191,7 +168,7 @@ Not yet exercised:
 
 - the unattended pipeline on real video, or with a model called through an API in any role;
 - SAM 3 (written against the transformers 5.27 API, never run with weights);
-- the realism kit inside a reconstruction (it is tested on its own, and in the courtyard scene);
+- the realism kit inside a reconstruction (it is tested on its own, and in `examples/courtyard.py`);
 - part-by-part detail (the rule is unit-tested; the clip has no part masks);
 - GPU rendering, and Blender versions other than 5.3.
 
